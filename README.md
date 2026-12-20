@@ -1,66 +1,34 @@
-<div align="center">
+<p align="center">
+  <img src="./arcade-header.svg" width="100%" alt="BINIT · Full-stack developer. A sleepy orange tabby rests on a smiling computer above a pixel city." />
+</p>
 
-<img src="./arcade-header.svg" width="100%" alt="Binit08 8-bit arcade title screen" />
+<p align="center">
+  I build tools in <strong>TypeScript</strong> and <strong>Python</strong> to review drone footage, compare hotel rates,
+  and backtest trading ideas written in plain English.
+</p>
 
-<br />
+<p align="center">
+  <img width="100%" src="./assets/snake.svg" alt="Contribution Snake. The snake eats one green square for each active day on my GitHub calendar." />
+</p>
 
-![Profile views](https://komarev.com/ghpvc/?username=Binit08&style=flat-square&color=7542e7&label=ARCADE+VISITORS)
+<p align="center">
+  <strong>Want a turn?</strong> Download <a href="./snake.html"><code>snake.html</code></a> and open it in your browser. Use arrows, WASD or swipes.
+</p>
 
-</div>
+<p align="center">
+  <img width="100%" src="./assets/projects.svg" alt="Project select" />
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/Binit08/SKY_SENTINEL"><img width="32%" src="./assets/sky-sentinel.svg" alt="Sky Sentinel · Review drone patrol footage and telemetry to investigate security incidents." /></a>
+  <a href="https://github.com/Binit08/AtelierStay"><img width="32%" src="./assets/atelierstay.svg" alt="AtelierStay · Compare hotel rates across suppliers with Next.js and Temporal." /></a>
+  <a href="https://github.com/Binit08/TRADEKARO"><img width="32%" src="./assets/tradekaro.svg" alt="TradeKaro · Describe a trading idea in plain English and backtest it." /></a>
+</p>
 
-## `[ START GAME ]` PLAYER CARD
+<p align="center">
+  <img width="100%" src="./assets/inventory.svg" alt="Inventory · TypeScript, JavaScript, Python, Next.js, Tailwind CSS and Zod." />
+</p>
 
-```text
-┌──────────────────────────────────────────────┐
-│  PLAYER: BINIT08                              │
-│  CLASS:  BUILDER / FULL-STACK                │
-│  MODE:   TURNING IDEAS INTO SOFTWARE         │
-│  STATUS: ONLINE                              │
-└──────────────────────────────────────────────┘
-```
-
-I build practical software, try ambitious ideas, and learn by shipping.  
-Currently collecting quests in **TypeScript**, **JavaScript**, and **Python**.
-
-## `[ SELECT ]` QUEST LOG
-
-| LVL | QUEST | MISSION |
-|:---:|---|---|
-| 01 | [SKY_SENTINEL](https://github.com/Binit08/SKY_SENTINEL) | A Python project from my workshop. |
-| 02 | [AtelierStay](https://github.com/Binit08/AtelierStay) | Compare hotel rates with Next.js, TypeScript, Tailwind, Zod, and Temporal. |
-| 03 | [TRADEKARO](https://github.com/Binit08/TRADEKARO) | Turn plain-English trading ideas into strategies to backtest. |
-
-## `[ EQUIP ]` INVENTORY
-
-![TypeScript](https://img.shields.io/badge/TypeScript-0B1021?style=flat-square&logo=typescript&logoColor=00FF9C)
-![JavaScript](https://img.shields.io/badge/JavaScript-0B1021?style=flat-square&logo=javascript&logoColor=FFCC66)
-![Python](https://img.shields.io/badge/Python-0B1021?style=flat-square&logo=python&logoColor=7B9CFF)
-![Next.js](https://img.shields.io/badge/Next.js-0B1021?style=flat-square&logo=next.js&logoColor=FFFFFF)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-0B1021?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
-![Zod](https://img.shields.io/badge/Zod-0B1021?style=flat-square&logo=zod&logoColor=9B8CFF)
-
-## `[ HIGH SCORE ]` GITHUB ARCADE
-
-<div align="center">
-
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=Binit08&show_icons=true&hide_border=true&bg_color=0B1021&title_color=00FF9C&text_color=E6E6FA&icon_color=FFCC66" alt="Binit08's GitHub stats in arcade colors" />
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Binit08&layout=compact&hide_border=true&bg_color=0B1021&title_color=00FF9C&text_color=E6E6FA" alt="Most-used languages on Binit08's public repositories" />
-
-<br />
-
-<img src="https://streak-stats.demolab.com?user=Binit08&hide_border=true&background=0B1021&ring=7542E7&fire=FFCC66&currStreakLabel=00FF9C&sideLabels=E6E6FA&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9A91B5" alt="Binit08's GitHub contribution streak" />
-
-</div>
-
-## `[ TWO PLAYER ]` CONNECT
-
-Have a good quest or a fun problem to solve?  
-[**PRESS START: find me on GitHub**](https://github.com/Binit08)
-
-<div align="center">
-
-<sub>GG. Thanks for dropping by.</sub>
-
-</div>
+<p align="center">
+  <a href="https://github.com/Binit08"><img width="100%" src="./assets/connect.svg" alt="Got a quest? Find me on GitHub." /></a>
+</p>

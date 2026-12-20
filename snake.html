@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100f2e">
+<title>Contribution Snake · BINIT</title>
+<style>
+  :root{color-scheme:dark;--gold:#ffdb75;--mint:#71ffe0;--purple:#a895ec;--ink:#100f2e}
+  *{box-sizing:border-box}
+  body{margin:0;display:grid;place-items:center;min-height:100svh;padding:clamp(12px,3vw,52px);
+    background:radial-gradient(ellipse at 50% 35%,#433078,#100f2e 75%);
+    color:#ece6ff;font:600 clamp(12px,1.35vw,16px)/1.55 ui-monospace,'Courier New',monospace}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.65;
+    background:radial-gradient(#ffe4cb 1px,transparent 1.6px) 0 0/109px 93px,
+      radial-gradient(#9880fa 1px,transparent 1.5px) 13px 47px/157px 137px;z-index:-1}
+  main{width:min(1120px,100%);min-width:0;text-align:center}
+  header{display:flex;align-items:center;justify-content:center;gap:1em;color:var(--purple);letter-spacing:.16em}
+  header:before,header:after{content:"";width:4em;height:3px;background:#7754bc;box-shadow:0 6px #553785}
+  h1{margin:clamp(12px,2vh,24px) auto clamp(22px,4vh,50px);width:min(84%,710px)}
+  svg{display:block;width:100%;filter:drop-shadow(0 4px #d34163) drop-shadow(0 5px #100b27)}
+  section{background:var(--ink);border:3px solid #9477df;box-shadow:0 7px #5f3a94,0 12px 0 4px #0e0828;
+    text-align:left;margin-bottom:clamp(24px,4vh,50px)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 2.5%}
+  .top{background:#211c48;border-bottom:2px solid #493278;text-transform:uppercase;letter-spacing:.05em}
+  .top span{color:var(--purple)}
+  b{color:var(--mint);font-size:1.12em}
+  #state{color:var(--gold)}
+  canvas{display:block;width:100%;padding:2.4%;touch-action:none;image-rendering:pixelated}
+  .bottom{border-top:2px solid #352762;color:#b4abd9;font-size:.9em}
+  .bottom span:first-child{color:var(--mint)}
+  .controls{display:flex;justify-content:center;align-items:center;gap:2em}
+  button{appearance:none;background:#382866;border:2px solid #997ce1;
+    color:white;font:inherit;cursor:pointer;box-shadow:0 5px #221845;touch-action:manipulation;user-select:none}
+  button:active{transform:translateY(3px);box-shadow:0 2px #221845}
+  button:focus-visible{outline:3px solid white;outline-offset:6px}
+  button:hover{filter:brightness(1.15)}
+  .pad{display:grid;grid-template-columns:repeat(3,48px);gap:3px}
+  .pad button{height:46px;font:24px system-ui}
+  .pad button:first-child{grid-column:2}
+  .pad button:nth-child(2){grid-column:1}
+  .actions{display:grid;gap:14px}
+  .actions button{width:10em;height:3em;letter-spacing:.07em}
+  #toggle{background:var(--gold);border-color:#fff2a6;box-shadow:0 5px #cd5e4d;color:var(--ink)}
+  .hint{margin:2em 0 0;color:#bfb5ee}
+  .hint strong{color:var(--gold)}
+  @media(max-width:600px){
+    h1{width:96%}.top{letter-spacing:0}.top span{display:grid}.top span:last-child{text-align:right}
+    .bottom{flex-wrap:wrap;justify-content:center}.controls{gap:1.5em}
+    .pad{grid-template-columns:repeat(3,44px)}.actions button{height:3.6em}
+  }
+  @media(max-height:520px) and (orientation:landscape){
+    body{padding:8px 18px}header,.hint,.bottom{display:none}
+    main{max-width:250vh}h1{width:42%;margin:0 auto 18px}
+    .row{padding:4px 2.5%}canvas{padding:1.2% 2.4%}section{margin-bottom:18px}
+    .actions{display:flex}.pad{grid-template-columns:repeat(4,44px)}
+    .pad button:first-child,.pad button:nth-child(2){grid-column:auto}
+  }
+</style>
+<main>
+  <header>BINIT ARCADE</header>
+  <h1 aria-label="Contribution Snake">
+    <svg viewBox="-1 -1 109 9" shape-rendering="crispEdges" aria-hidden="true"><path transform="translate(0 0) scale(1)" fill="#ffdb75" stroke="#ffdb75" stroke-width=".28" aria-label="CONTRIBUTION SNAKE" d="M1 0h4v1H1zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM1 6h4v1H1zM7 0h3v1H7zM6 1h1v1H6zM10 1h1v1H10zM6 2h1v1H6zM10 2h1v1H10zM6 3h1v1H6zM10 3h1v1H10zM6 4h1v1H6zM10 4h1v1H10zM6 5h1v1H6zM10 5h1v1H10zM7 6h3v1H7zM12 0h1v1H12zM16 0h1v1H16zM12 1h2v1H12zM16 1h1v1H16zM12 2h1v1H12zM14 2h1v1H14zM16 2h1v1H16zM12 3h1v1H12zM14 3h1v1H14zM16 3h1v1H16zM12 4h1v1H12zM15 4h2v1H15zM12 5h1v1H12zM16 5h1v1H16zM12 6h1v1H12zM16 6h1v1H16zM18 0h5v1H18zM20 1h1v1H20zM20 2h1v1H20zM20 3h1v1H20zM20 4h1v1H20zM20 5h1v1H20zM20 6h1v1H20zM24 0h4v1H24zM24 1h1v1H24zM28 1h1v1H28zM24 2h1v1H24zM28 2h1v1H28zM24 3h4v1H24zM24 4h1v1H24zM26 4h1v1H26zM24 5h1v1H24zM27 5h1v1H27zM24 6h1v1H24zM28 6h1v1H28zM30 0h5v1H30zM32 1h1v1H32zM32 2h1v1H32zM32 3h1v1H32zM32 4h1v1H32zM32 5h1v1H32zM30 6h5v1H30zM36 0h4v1H36zM36 1h1v1H36zM40 1h1v1H40zM36 2h1v1H36zM40 2h1v1H40zM36 3h4v1H36zM36 4h1v1H36zM40 4h1v1H40zM36 5h1v1H36zM40 5h1v1H40zM36 6h4v1H36zM42 0h1v1H42zM46 0h1v1H46zM42 1h1v1H42zM46 1h1v1H46zM42 2h1v1H42zM46 2h1v1H46zM42 3h1v1H42zM46 3h1v1H46zM42 4h1v1H42zM46 4h1v1H46zM42 5h1v1H42zM46 5h1v1H46zM43 6h3v1H43zM48 0h5v1H48zM50 1h1v1H50zM50 2h1v1H50zM50 3h1v1H50zM50 4h1v1H50zM50 5h1v1H50zM50 6h1v1H50zM54 0h5v1H54zM56 1h1v1H56zM56 2h1v1H56zM56 3h1v1H56zM56 4h1v1H56zM56 5h1v1H56zM54 6h5v1H54zM61 0h3v1H61zM60 1h1v1H60zM64 1h1v1H64zM60 2h1v1H60zM64 2h1v1H64zM60 3h1v1H60zM64 3h1v1H64zM60 4h1v1H60zM64 4h1v1H64zM60 5h1v1H60zM64 5h1v1H64zM61 6h3v1H61zM66 0h1v1H66zM70 0h1v1H70zM66 1h2v1H66zM70 1h1v1H70zM66 2h1v1H66zM68 2h1v1H68zM70 2h1v1H70zM66 3h1v1H66zM68 3h1v1H68zM70 3h1v1H70zM66 4h1v1H66zM69 4h2v1H69zM66 5h1v1H66zM70 5h1v1H70zM66 6h1v1H66zM70 6h1v1H70zM79 0h4v1H79zM78 1h1v1H78zM78 2h1v1H78zM79 3h3v1H79zM82 4h1v1H82zM82 5h1v1H82zM78 6h4v1H78zM84 0h1v1H84zM88 0h1v1H88zM84 1h2v1H84zM88 1h1v1H88zM84 2h1v1H84zM86 2h1v1H86zM88 2h1v1H88zM84 3h1v1H84zM86 3h1v1H86zM88 3h1v1H88zM84 4h1v1H84zM87 4h2v1H87zM84 5h1v1H84zM88 5h1v1H88zM84 6h1v1H84zM88 6h1v1H88zM91 0h3v1H91zM90 1h1v1H90zM94 1h1v1H94zM90 2h1v1H90zM94 2h1v1H94zM90 3h5v1H90zM90 4h1v1H90zM94 4h1v1H94zM90 5h1v1H90zM94 5h1v1H94zM90 6h1v1H90zM94 6h1v1H94zM96 0h1v1H96zM100 0h1v1H100zM96 1h1v1H96zM99 1h1v1H99zM96 2h1v1H96zM98 2h1v1H98zM96 3h2v1H96zM96 4h1v1H96zM98 4h1v1H98zM96 5h1v1H96zM99 5h1v1H99zM96 6h1v1H96zM100 6h1v1H100zM102 0h5v1H102zM102 1h1v1H102zM102 2h1v1H102zM102 3h4v1H102zM102 4h1v1H102zM102 5h1v1H102zM102 6h5v1H102z"/></svg>
+  </h1>
+  <section aria-label="Snake game">
+    <div class="row top">
+      <span>Score <b id="score">000</b></span>
+      <strong id="state" role="status">READY</strong>
+      <span>Best <b id="best">000</b></span>
+    </div>
+    <canvas aria-label="Snake on BINIT's contribution calendar. Use arrow keys or the direction buttons."></canvas>
+    <div class="row bottom"><span id="left"></span><span id="range"></span></div>
+  </section>
+  <div class="controls">
+    <div class="pad" aria-label="Direction controls">
+      <button data-dir="up" aria-label="Up">↑</button>
+      <button data-dir="left" aria-label="Left">←</button>
+      <button data-dir="down" aria-label="Down">↓</button>
+      <button data-dir="right" aria-label="Right">→</button>
+    </div>
+    <div class="actions">
+      <button id="toggle">▶ START</button>
+      <button id="restart">↻ RESTART</button>
+    </div>
+  </div>
+  <p class="hint"><strong>Eat every green square.</strong> Wrap around the edges and dodge your tail.<br>
+    Move with arrows, WASD or swipes. Space pauses the game.</p>
+</main>
+<script>
+'use strict';
+// Updated by scripts/calendar_snake.py. Keep the calendar on a single line.
+const calendar = {"start": "2025-12-21", "total": 201, "levels": "00000000013001100000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000122001000000000011010101010110012111320000010000100000000000003001100000000010000000110100000100000001010100010000000000000001000000000000000000000000000000000000000000000002041000300000040000000000400000000001000144"};
+const byId = id => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const start = new Date(calendar.start+'T00:00:00Z');
+const levels = [...Array(start.getUTCDay()).fill(0), ...Array.from(calendar.levels, Number)];
+const rows = 7, cols = Math.ceil(levels.length/rows), tile = 24;
+canvas.width = cols*tile;
+canvas.height = rows*tile;
+const dateText = date => date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+byId('range').textContent = dateText(start)+' – '+dateText(new Date(+start+(calendar.levels.length-1)*86400000));
+const colors = ['#282855','#168552','#11b55b','#39dc74','#9fff86'];
+const directions = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const storageKey = 'binit-snake-'+calendar.start;
+const pad = n => String(n).padStart(3,'0');
+let best = 0;
+try { best = Number(localStorage.getItem(storageKey)) || 0; } catch {}
+let snake, food, score, direction, queue, status, timer;
+function nextCell(index,dir) {
+  const [dx,dy] = directions[dir];
+  const x = (Math.floor(index/rows)+dx+cols)%cols;
+  const y = (index%rows+dy+rows)%rows;
+  return x*rows+y;
+}
+function render() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<cols*rows;i++){
+    ctx.fillStyle = colors[food.has(i) ? levels[i] : 0];
+    ctx.fillRect(Math.floor(i/rows)*tile+2,(i%rows)*tile+2,tile-4,tile-4);
+  }
+  snake.forEach((i,j)=>{
+    const x = Math.floor(i/rows)*tile, y = (i%rows)*tile;
+    if(j===0){
+      ctx.save();
+      ctx.translate(x+12,y+12);
+      ctx.rotate({right:0,down:1,left:2,up:-1}[direction]*Math.PI/2);
+      ctx.fillStyle = '#ffe46f';
+      ctx.fillRect(-12,-12,24,24);
+      for(const eye of [-10,2]){
+        ctx.fillStyle = '#fffce6'; ctx.fillRect(-2,eye,10,8);
+        ctx.fillStyle = '#100f2e'; ctx.fillRect(2,eye+1,6,6);
+      }
+      ctx.restore();
+    }else{
+      ctx.fillStyle = 'hsl('+(44-76*j/snake.length)+' 94% 64%)';
+      ctx.fillRect(x+1,y+1,22,22);
+      ctx.fillStyle = '#fff6bc88'; ctx.fillRect(x+4,y+4,10,4);
+    }
+  });
+  byId('score').textContent = pad(score);
+  byId('best').textContent = pad(best);
+  byId('left').textContent = food.size+' GREEN SQUARE'+(food.size===1?'':'S')+' LEFT';
+}
+function setState(s) {
+  clearTimeout(timer);
+  status = s;
+  byId('state').textContent = s;
+  byId('toggle').textContent = {'READY':'▶ START','PLAYING':'Ⅱ PAUSE','PAUSED':'▶ RESUME',
+    'GAME OVER':'▶ RETRY','CLEARED':'▶ REPLAY'}[s];
+  if(s==='PLAYING') timer = setTimeout(step,185);
+}
+function reset() {
+  food = new Set(levels.flatMap((n,i)=>n ? [i] : []));
+  score = 0;
+  direction = 'right';
+  queue = [];
+  // Start on an empty runway, leaving all active days available to collect.
+  snake = [];
+  for(let x=4;x<cols && !snake.length;x++){
+    for(const y of [3,2,4,1,5,0,6]){
+      const run = Array.from({length:5},(_,i)=>(x-i)*rows+y);
+      if(run.every(i=>!food.has(i))){snake=run;break;}
+    }
+  }
+  // Even a calendar with a contribution every day has a valid starting position.
+  if(!snake.length) snake = [levels.findIndex(n=>!n)];
+  if(snake[0]===-1){snake=[0];food.delete(0);score=1;}
+  setState(food.size?'READY':'CLEARED');
+  render();
+}
+function step() {
+  if(status!=='PLAYING') return;
+  if(queue.length) direction = queue.shift();
+  const next = nextCell(snake[0],direction);
+  const grow = food.has(next);
+  // Moving into the old tail is allowed if it vacates the square this tick.
+  if(snake.slice(0,grow ? snake.length : -1).includes(next)){
+    setState('GAME OVER');
+    return;
+  }
+  if(grow){
+    food.delete(next);
+    score++;
+    if(score>best){
+      best = score;
+      try { localStorage.setItem(storageKey,String(best)); } catch {}
+    }
+  }else snake.pop();
+  snake.unshift(next);
+  render();
+  if(!food.size) setState('CLEARED');
+  else timer = setTimeout(step,Math.max(110,185-score*2));
+}
+function toggle(){
+  if(status==='PLAYING') return setState('PAUSED');
+  if(status==='GAME OVER'||status==='CLEARED') reset();
+  if(food.size) setState('PLAYING');
+}
+function turn(dir){
+  if(status==='GAME OVER'||status==='CLEARED') return;
+  const prev = queue.at(-1) || direction;
+  const [dx,dy] = directions[dir], [px,py] = directions[prev];
+  if((dx===-px && dy===-py) || queue.length>=2) return;
+  if(dir!==prev) queue.push(dir);
+  if(status!=='PLAYING') setState('PLAYING');
+}
+byId('toggle').onclick = toggle;
+byId('restart').onclick = reset;
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>turn(b.dataset.dir));
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey) return;
+  const key = event.key.toLowerCase();
+  const dir = {arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right',
+    w:'up',s:'down',a:'left',d:'right'}[key];
+  if(dir) {event.preventDefault();turn(dir);}
+  if(key===' '||(key==='enter'&&event.target.tagName!=='BUTTON')){
+    event.preventDefault();
+    if(!event.repeat) toggle();
+  }
+});
+window.addEventListener('blur',()=>{if(status==='PLAYING') setState('PAUSED');});
+let origin;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId); origin=[e.clientX,e.clientY];};
+canvas.onpointerup=e=>{
+  if(!origin) return;
+  const dx=e.clientX-origin[0], dy=e.clientY-origin[1];
+  origin=null;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<8) return;
+  turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+};
+reset();
+</script>
+</html>

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  I build tools in <strong>TypeScript</strong> and <strong>Python</strong> to review drone footage, compare hotel rates,
+  I build tools in <strong>TypeScript</strong> and <strong>Python</strong> to review drone footage, help people wipe devices,
   and backtest trading ideas written in plain English.
 </p>
 
@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://github.com/Binit08/SKY_SENTINEL"><img width="32%" src="./assets/sky-sentinel.svg" alt="Sky Sentinel · Review drone patrol footage and telemetry to investigate security incidents." /></a>
-  <a href="https://github.com/Binit08/AtelierStay"><img width="32%" src="./assets/atelierstay.svg" alt="AtelierStay · Compare hotel rates across suppliers with Next.js and Temporal." /></a>
+  <a href="https://github.com/Binit08/bitwiperz_flow"><img width="32%" src="./assets/bitwiper.svg" alt="BitWiper · Walk through data erasure on a PC or phone." /></a>
   <a href="https://github.com/Binit08/TRADEKARO"><img width="32%" src="./assets/tradekaro.svg" alt="TradeKaro · Describe a trading idea in plain English and backtest it." /></a>
 </p>
 

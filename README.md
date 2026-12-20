@@ -1,18 +1,9 @@
 <p align="center">
-  <img src="./arcade-header.svg" width="100%" alt="BINIT · Full-stack developer. A sleepy orange tabby rests on a smiling computer above a pixel city." />
+  <img src="./arcade-header.svg" width="100%" alt="BINIT · Full-stack developer" />
 </p>
 
 <p align="center">
-  I build tools in <strong>TypeScript</strong> and <strong>Python</strong> to review drone footage, help people wipe devices,
-  and backtest trading ideas written in plain English.
-</p>
-
-<p align="center">
-  <img width="100%" src="./assets/snake.svg" alt="Contribution Snake. The snake eats one green square for each active day on my GitHub calendar." />
-</p>
-
-<p align="center">
-  <strong>Want a turn?</strong> Download <a href="./snake.html"><code>snake.html</code></a> and open it in your browser. Use arrows, WASD or swipes.
+  <a href="./snake.html"><img width="100%" src="./assets/snake.svg" alt="Contribution Snake · Open snake.html" /></a>
 </p>
 
 <p align="center">
@@ -20,15 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Binit08/SKY_SENTINEL"><img width="32%" src="./assets/sky-sentinel.svg" alt="Sky Sentinel · Review drone patrol footage and telemetry to investigate security incidents." /></a>
-  <a href="https://github.com/Binit08/bitwiperz_flow"><img width="32%" src="./assets/bitwiper.svg" alt="BitWiper · Walk through data erasure on a PC or phone." /></a>
-  <a href="https://github.com/Binit08/TRADEKARO"><img width="32%" src="./assets/tradekaro.svg" alt="TradeKaro · Describe a trading idea in plain English and backtest it." /></a>
+  <a href="https://github.com/Binit08/SKY_SENTINEL"><img width="32%" src="./assets/sky-sentinel.svg" alt="Sky Sentinel · Drone security" /></a>
+  <a href="https://github.com/Binit08/bitwiperz_flow"><img width="32%" src="./assets/bitwiper.svg" alt="BitWiper · Data erasure" /></a>
+  <a href="https://github.com/Binit08/TRADEKARO"><img width="32%" src="./assets/tradekaro.svg" alt="TradeKaro · Strategy backtesting" /></a>
 </p>
 
 <p align="center">
   <img width="100%" src="./assets/inventory.svg" alt="Inventory · TypeScript, JavaScript, Python, Next.js, Tailwind CSS and Zod." />
-</p>
-
-<p align="center">
-  <a href="https://github.com/Binit08"><img width="100%" src="./assets/connect.svg" alt="Got a quest? Find me on GitHub." /></a>
 </p>

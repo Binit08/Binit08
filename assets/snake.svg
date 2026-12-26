@@ -443,6 +443,7 @@
 <rect x="1026" y="160" width="15" height="15" fill="#282855" rx="2"/>
 <rect x="1026" y="179" width="15" height="15" fill="#282855" rx="2"/>
 <rect x="1026" y="198" width="15" height="15" fill="#282855" rx="2"/>
+<rect x="1026" y="217" width="15" height="15" fill="#282855" rx="2"/>
 <rect x="57" y="217" width="15" height="15" fill="#146c4a" rx="2" class="anim c8"/>
 <rect x="57" y="160" width="15" height="15" fill="#39dc74" rx="2" class="anim c11"/>
 <rect x="57" y="141" width="15" height="15" fill="#146c4a" rx="2" class="anim c12"/>
